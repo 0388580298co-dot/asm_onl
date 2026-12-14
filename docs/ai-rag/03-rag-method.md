@@ -25,4 +25,4 @@ Sinh Test Plan và Test Case bám sát yêu cầu bài tập, giảm việc AI t
   - Quyết định: ghi nhận giới hạn ứng dụng, không bịa luồng Register.
 
 ## Hạn chế
-Đây là RAG minh họa bằng corpus tài liệu nhỏ, truy xuất theo chủ đề/metadata và chèn context vào prompt; chưa triển khai vector database hoặc embedding service. Nếu giảng viên yêu cầu RAG chạy được bằng phần mềm, cần bổ sung pipeline embedding/vector store riêng. Không tuyên bố đã chạy vector search khi chưa triển khai.
+Đã bổ sung script tools/rag_prompt_builder.py để thực hiện Retrieval thực tế trên corpus cục bộ bằng lexical keyword scoring và tạo prompt có context. Người học đưa prompt đó vào Claude/ChatGPT/Gemini để thực hiện Generation, sau đó lưu output và chỉnh sửa. Pipeline hiện không dùng vector database hoặc embedding service; đây là lexical retrieval nhẹ, không được mô tả sai thành vector search. Xem tools/README.md để chạy.
