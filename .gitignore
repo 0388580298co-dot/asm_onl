@@ -1,0 +1,9 @@
+# Build outputs
+**/bin/
+**/obj/
+**/TestResults/
+.vs/
+.vscode/.ropeproject/
+*.user
+*.suo
+*.trx
