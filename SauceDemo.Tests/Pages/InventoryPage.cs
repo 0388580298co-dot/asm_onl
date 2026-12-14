@@ -12,11 +12,40 @@ public sealed class InventoryPage(IWebDriver driver) : BasePage(driver)
     private static readonly By CartBadge = By.ClassName("shopping_cart_badge");
     private static readonly By CartLink = By.ClassName("shopping_cart_link");
 
-    public int ProductCount => All(InventoryItems).Count;
-    public IReadOnlyList<string> ProductNames => All(Names).Select(x => x.Text.Trim()).ToList();
-    public IReadOnlyList<decimal> ProductPrices => All(Prices).Select(ParsePrice).ToList();
-    public IReadOnlyList<string> ProductDescriptions => All(Descriptions).Select(x => x.Text.Trim()).ToList();
-    public int CartCount => All(CartBadge).Count == 0 ? 0 : int.Parse(Text(CartBadge));
+    public int ProductCount => Wait.Until(d => d.FindElements(InventoryItems).Count);
+
+    public IReadOnlyList<string> ProductNames
+    {
+        get
+        {
+            Wait.Until(d => d.FindElements(Names).Count > 0);
+            return All(Names).Select(x => x.Text.Trim()).ToList();
+        }
+    }
+
+    public IReadOnlyList<decimal> ProductPrices
+    {
+        get
+        {
+            Wait.Until(d => d.FindElements(Prices).Count > 0);
+            return All(Prices).Select(ParsePrice).ToList();
+        }
+    }
+
+    public IReadOnlyList<string> ProductDescriptions
+    {
+        get
+        {
+            Wait.Until(d => d.FindElements(Descriptions).Count > 0);
+            return All(Descriptions).Select(x => x.Text.Trim()).ToList();
+        }
+    }
+
+    public int CartCount => Wait.Until(d =>
+    {
+        var badge = d.FindElements(CartBadge);
+        return badge.Count == 0 ? 0 : int.Parse(badge[0].Text);
+    });
 
     public void SortBy(string optionValue)
     {
@@ -24,10 +53,7 @@ public sealed class InventoryPage(IWebDriver driver) : BasePage(driver)
         select.SelectByValue(optionValue);
     }
 
-    public void AddFirstProduct()
-    {
-        Click(By.CssSelector("[data-test^='add-to-cart-']"));
-    }
+    public void AddFirstProduct() => Click(By.CssSelector("[data-test^='add-to-cart-']"));
 
     public void AddProductByName(string productName)
     {
