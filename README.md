@@ -53,3 +53,5 @@ File TRX nằm trong thư mục TestResults của project. Kết quả thực t�
 
 ## Kiểm thử tự động
 Hiện có 13 trường hợp tự động hóa bằng NUnit/Selenium, bao gồm đăng nhập, dữ liệu 6 sản phẩm, chi tiết sản phẩm, 4 kiểu sắp xếp, giỏ hàng và checkout. Các trường hợp Register được mô tả trong test case thủ công và đánh dấu N/A do ứng dụng không có chức năng này.
+
+- [Công cụ RAG chạy được và hướng dẫn](tools/README.md)
