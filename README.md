@@ -42,3 +42,14 @@ File TRX nằm trong thư mục TestResults của project. Kết quả thực t�
 - Page Object Model, explicit waits và selector data-test.
 - Mỗi test tạo/hủy browser riêng để tránh dữ liệu ảnh hưởng lẫn nhau.
 - Checkout dùng dữ liệu giả lập: 12345, Test, 12345.
+
+## Tài liệu nộp bài
+- [Test Plan](docs/test-plan.md)
+- [Bộ Test Case chi tiết](docs/test-cases.md)
+- [Hướng dẫn VS Code và chạy bài](docs/vscode-setup.md)
+- [Mẫu báo cáo thực thi](docs/test-execution.md)
+- [Quy trình GenAI + RAG](docs/ai-rag/03-rag-method.md)
+- [Prompt, bản AI sinh và bản đã hiệu chỉnh](docs/ai-rag/04-prompt-log.md)
+
+## Kiểm thử tự động
+Hiện có 13 trường hợp tự động hóa bằng NUnit/Selenium, bao gồm đăng nhập, dữ liệu 6 sản phẩm, chi tiết sản phẩm, 4 kiểu sắp xếp, giỏ hàng và checkout. Các trường hợp Register được mô tả trong test case thủ công và đánh dấu N/A do ứng dụng không có chức năng này.
