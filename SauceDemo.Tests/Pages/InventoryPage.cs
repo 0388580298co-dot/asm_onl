@@ -12,7 +12,14 @@ public sealed class InventoryPage(IWebDriver driver) : BasePage(driver)
     private static readonly By CartBadge = By.ClassName("shopping_cart_badge");
     private static readonly By CartLink = By.ClassName("shopping_cart_link");
 
-    public int ProductCount\n    {\n        get\n        {\n            Wait.Until(d => d.FindElements(InventoryItems).Count > 0);\n            return All(InventoryItems).Count;\n        }\n    }
+    public int ProductCount
+    {
+        get
+        {
+            Wait.Until(d => d.FindElements(InventoryItems).Count > 0);
+            return All(InventoryItems).Count;
+        }
+    }
 
     public IReadOnlyList<string> ProductNames
     {
