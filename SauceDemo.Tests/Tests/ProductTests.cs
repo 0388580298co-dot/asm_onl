@@ -23,18 +23,24 @@ public sealed class ProductTests : TestBase
     }
 
     [Test]
-    public void ProductDetail_ShowsInformation_AndBackReturnsToInventory()
+    public void ProductDetail_MatchesListInformation_AndBackReturnsToInventory()
     {
         SignInAsStandardUser();
-        var expectedName = Inventory.ProductNames[0];
-        Inventory.OpenProduct(expectedName);
+        var index = 0;
+        var expectedName = Inventory.ProductNames[index];
+        var expectedPrice = Inventory.ProductPrices[index];
+        var expectedDescription = Inventory.ProductDescriptions[index];
 
+        Inventory.OpenProduct(expectedName);
         var detail = new ProductDetailPage(Driver);
+        var actualPrice = decimal.Parse(detail.Price.Replace("$", "").Trim(),
+            System.Globalization.CultureInfo.InvariantCulture);
+
         Assert.Multiple(() =>
         {
             Assert.That(detail.Name, Is.EqualTo(expectedName));
-            Assert.That(detail.Description, Is.Not.Empty);
-            Assert.That(detail.Price, Does.StartWith("$"));
+            Assert.That(actualPrice, Is.EqualTo(expectedPrice));
+            Assert.That(detail.Description, Is.EqualTo(expectedDescription));
         });
 
         detail.BackToProducts();
@@ -42,11 +48,11 @@ public sealed class ProductTests : TestBase
         Assert.That(Inventory.ProductCount, Is.EqualTo(6));
     }
 
-    [TestCase("az", "Name (A to Z)")]
-    [TestCase("za", "Name (Z to A)")]
-    [TestCase("lohi", "Price (low to high)")]
-    [TestCase("hilo", "Price (high to low)")]
-    public void Inventory_CanSortProducts(string value, string label)
+    [TestCase("az")]
+    [TestCase("za")]
+    [TestCase("lohi")]
+    [TestCase("hilo")]
+    public void Inventory_CanSortProducts(string value)
     {
         SignInAsStandardUser();
         Inventory.SortBy(value);
