@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Restore",
+      "type": "shell",
+      "command": "dotnet restore",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run NUnit + Selenium tests",
+      "type": "shell",
+      "command": "dotnet test SauceDemo.Tests/SauceDemo.Tests.csproj --logger \"trx;LogFileName=TestResults.trx\"",
+      "problemMatcher": []
+    }
+  ]
+}
