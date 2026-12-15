@@ -165,3 +165,39 @@ Mở thư mục SauceDemo.Tests\TestResults để tìm file .trx. Có thể xem 
 - Điền họ tên, lớp, ngày thực hiện vào báo cáo theo yêu cầu lớp học.
 - Bổ sung minh chứng prompt và output GenAI thực tế mà mình đã sử dụng.
 - Không tự ghi PASS cho test chưa chạy. Nhóm Register được ghi N/A vì SauceDemo không có chức năng đăng ký tài khoản công khai.
+
+Mở Terminal & Kiểm tra môi trường:
+
+Nhấn `Ctrl + `` để mở Terminal (PowerShell).
+
+Kiểm tra phiên bản .NET bằng lệnh:
+
+PowerShell
+dotnet --version
+(Nếu chưa có, cần tải và cài đặt .NET 8 SDK, sau đó khởi động lại VS Code).
+
+Tải thư viện & Biên dịch (Build):
+
+Chạy lần lượt 2 lệnh:
+
+PowerShell
+dotnet restore
+dotnet build
+(Nếu Terminal đang đứng ở thư mục cha ASM, hãy chạy cd .\Cau2\SauceDemo.Tests trước).
+
+Chạy kiểm thử (Run Tests):
+
+Chạy các nhóm test chính (loại trừ lỗi đã biết):
+
+PowerShell
+dotnet test --filter "TestCategory!=KnownDefect" --logger "console;verbosity=normal"
+Hoặc chạy riêng từng phần bằng cách thay Login bằng Product, Cart, Sort, hoặc Checkout:
+
+PowerShell
+dotnet test --filter "TestCategory=Login"
+Xuất file báo cáo kết quả:
+
+Chạy lệnh sau để xuất file ketqua.trx lưu trong thư mục SauceDemo.Tests/TestResults/:
+
+PowerShell
+dotnet test --filter "TestCategory!=KnownDefect"
